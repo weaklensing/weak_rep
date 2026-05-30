@@ -6,10 +6,16 @@ from app.models.schemas import ChatMessage, ChatResponse
 
 class LLMService:
     def __init__(self):
-        self.client = AsyncOpenAI(
-            api_key=settings.openai_api_key,
-            base_url=settings.openai_api_base
-        )
+        self._client = None
+    
+    @property
+    def client(self):
+        if self._client is None:
+            self._client = AsyncOpenAI(
+                api_key=settings.openai_api_key,
+                base_url=settings.openai_api_base
+            )
+        return self._client
     
     async def chat(
         self,

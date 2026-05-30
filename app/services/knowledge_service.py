@@ -9,9 +9,7 @@ import uuid
 class KnowledgeService:
     def __init__(self):
         self.client = chromadb.PersistentClient(path=settings.chroma_persist_dir)
-        self.embedding_function = embedding_functions.SentenceTransformerEmbeddingFunction(
-            model_name="all-MiniLM-L6-v2"
-        )
+        self.embedding_function = embedding_functions.DefaultEmbeddingFunction()
     
     def get_or_create_collection(self, collection_name: str):
         return self.client.get_or_create_collection(
